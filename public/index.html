@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BLDR360.ai — The mobile-first job management platform built for residential contractors. AI photo organization, job tracking, subcontractor scheduling, and more. Join the waitlist." />
+  <title>BLDR360.ai — Your Job Site. Organized Automatically.</title>
+
+  <!-- Google Fonts: Barlow Condensed for headlines, Inter for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root {
+      --bg-primary:      #0D1117;
+      --bg-section:      #111827;
+      --bg-card:         #161B22;
+      --accent-amber:    #F59E0B;
+      --accent-amber-dk: #D97706;
+      --accent-teal:     #06B6D4;
+      --text-primary:    #F9FAFB;
+      --text-secondary:  #9CA3AF;
+      --text-muted:      #6B7280;
+      --border:          #2D333B;
+      --border-light:    #374151;
+      --success:         #34D399;
+      --error:           #F87171;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+
+    /* ============================================================
+       TYPOGRAPHY
+    ============================================================ */
+    h1, h2, h3, h4 {
+      font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      line-height: 1.05;
+    }
+
+    /* ============================================================
+       LAYOUT UTILITIES
+    ============================================================ */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .amber  { color: var(--accent-amber); }
+    .teal   { color: var(--accent-teal); }
+    .center { text-align: center; }
+
+    /* ============================================================
+       SECTION SHARED STYLES
+    ============================================================ */
+    section { padding: 88px 0; }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(38px, 5.5vw, 60px);
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
+    }
+    .section-sub {
+      color: var(--text-secondary);
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 580px;
+    }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 13px 26px;
+      border-radius: 7px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-amber {
+      background: var(--accent-amber);
+      color: #0D1117;
+    }
+    .btn-amber:hover {
+      background: var(--accent-amber-dk);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(13, 17, 23, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 24px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+    .logo-icon { flex-shrink: 0; }
+    .logo-wordmark {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--text-primary);
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+    .logo-wordmark span { color: var(--accent-amber); }
+
+    /* Nav CTA */
+    .nav-cta { font-size: 15px; padding: 10px 22px; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      padding: 96px 0 80px;
+      text-align: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245, 158, 11, 0.10) 0%, transparent 60%),
+        var(--bg-primary);
+    }
+    /* Subtle dot grid texture */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(245,158,11,0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+    /* Amber glow line at top */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-amber), transparent);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--accent-amber);
+      padding: 7px 18px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow span { display: inline-block; width: 8px; height: 8px; background: var(--accent-amber); border-radius: 50%; animation: pulse 2s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-size: clamp(52px, 9vw, 96px);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      margin-bottom: 22px;
+      line-height: 0.95;
+    }
+    .hero h1 .line-accent { color: var(--accent-amber); }
+
+    .hero-sub {
+      font-size: clamp(16px, 2.2vw, 19px);
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin: 0 auto 44px;
+      line-height: 1.7;
+    }
+
+    /* Waitlist form */
+    .waitlist-wrap { max-width: 520px; margin: 0 auto; }
+    .waitlist-form {
+      display: flex;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid var(--accent-amber);
+      margin-bottom: 14px;
+    }
+    .waitlist-form input[type="email"] {
+      flex: 1;
+      min-width: 0;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: none;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      outline: none;
+    }
+    .waitlist-form input[type="email"]::placeholder { color: var(--text-muted); }
+    .waitlist-form .submit-btn {
+      padding: 0 28px;
+      background: var(--accent-amber);
+      color: #0D1117;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .waitlist-form .submit-btn:hover   { background: var(--accent-amber-dk); }
+    .waitlist-form .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+    .form-trust {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .form-trust svg { vertical-align: middle; margin-right: 4px; }
+
+    .form-message {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 18px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+    }
+    .form-message.success {
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      display: block;
+    }
+    .form-message.error {
+      background: rgba(248, 113, 113, 0.12);
+      color: var(--error);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      display: block;
+    }
+
+    /* Hero stats bar */
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0;
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      padding: 0 24px;
+      position: relative;
+    }
+    .hero-stat + .hero-stat::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 50%;
+      transform: translateY(-50%);
+      height: 36px;
+      width: 1px;
+      background: var(--border);
+    }
+    .stat-number {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--accent-amber);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ============================================================
+       PROBLEM SECTION
+    ============================================================ */
+    .problem { background: var(--bg-section); }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 52px;
+    }
+    .problem-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 34px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Red-to-amber top accent line */
+    .problem-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ef4444, #F59E0B);
+    }
+    .problem-emoji { font-size: 38px; margin-bottom: 18px; line-height: 1; }
+    .problem-card h3 {
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .problem-card p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       FEATURES SECTION
+    ============================================================ */
+    .features { background: var(--bg-primary); }
+
+    .features-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 22px;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+    .feature-card:hover {
+      border-color: rgba(245, 158, 11, 0.5);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+    }
+    .feature-icon-wrap {
+      width: 50px;
+      height: 50px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 18px;
+    }
+    .feature-card h3 {
+      font-size: 21px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+    .feature-card p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .feature-tag {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      background: rgba(6, 182, 212, 0.1);
+      padding: 3px 11px;
+      border-radius: 100px;
+      border: 1px solid rgba(6, 182, 212, 0.2);
+    }
+
+    /* ============================================================
+       VIDEO SECTION
+    ============================================================ */
+    .video-section { background: var(--bg-section); }
+    .video-section .section-sub { margin: 0 auto 48px; }
+
+    .video-container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+    }
+    /* Cinematic gradient background inside placeholder */
+    .video-bg-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0f1923 0%, #1a2332 40%, #0d1117 100%);
+    }
+    /* Subtle amber grid pattern */
+    .video-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(245,158,11,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,158,11,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    /* Corner accent lines */
+    .video-corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-color: var(--accent-amber);
+      border-style: solid;
+      opacity: 0.6;
+    }
+    .video-corner.tl { top: 18px; left: 18px; border-width: 2px 0 0 2px; border-radius: 3px 0 0 0; }
+    .video-corner.tr { top: 18px; right: 18px; border-width: 2px 2px 0 0; border-radius: 0 3px 0 0; }
+    .video-corner.bl { bottom: 18px; left: 18px; border-width: 0 0 2px 2px; border-radius: 0 0 0 3px; }
+    .video-corner.br { bottom: 18px; right: 18px; border-width: 0 2px 2px 0; border-radius: 0 0 3px 0; }
+
+    .video-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 32px;
+    }
+    .play-btn {
+      width: 76px;
+      height: 76px;
+      background: var(--accent-amber);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.15);
+    }
+    .play-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 14px rgba(245, 158, 11, 0.1), 0 8px 30px rgba(245, 158, 11, 0.4);
+    }
+    .play-btn svg { margin-left: 5px; }
+
+    .video-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .video-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    /* Phone silhouette decoration */
+    .phone-deco {
+      position: absolute;
+      bottom: -8px;
+      right: 32px;
+      opacity: 0.08;
+    }
+    .video-caption {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       TESTIMONIALS / QUOTES SECTION
+    ============================================================ */
+    .quotes { background: var(--bg-primary); }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+      margin-top: 52px;
+    }
+    .quote-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Amber left border accent */
+    .quote-card::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      width: 3px;
+      background: var(--accent-amber);
+    }
+    .quote-stars {
+      font-size: 15px;
+      color: var(--accent-amber);
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+    .quote-mark {
+      font-family: Georgia, serif;
+      font-size: 56px;
+      line-height: 0.7;
+      color: var(--accent-amber);
+      opacity: 0.5;
+      margin-bottom: 14px;
+    }
+    .quote-body {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      font-style: italic;
+      flex: 1;
+      margin-bottom: 28px;
+    }
+    .quote-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .quote-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--accent-amber);
+      flex-shrink: 0;
+    }
+    .quote-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+    .quote-role { font-size: 12px; color: var(--text-muted); }
+    .quote-label {
+      margin-top: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+    }
+
+    /* ============================================================
+       PRICING SECTION
+    ============================================================ */
+    .pricing { background: var(--bg-section); }
+
+    .pricing-banner {
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 9px;
+      padding: 14px 24px;
+      text-align: center;
+      color: var(--accent-amber);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 44px;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 38px 32px;
+      position: relative;
+      opacity: 0.78;
+      transition: opacity 0.2s;
+    }
+    .price-card:hover { opacity: 0.9; }
+    .price-card.featured {
+      border-color: var(--accent-amber);
+      opacity: 1;
+    }
+    .price-card.featured:hover { opacity: 1; }
+    .badge-popular {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent-amber);
+      color: #0D1117;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 18px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    .plan-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+    .price-dollar {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--accent-amber);
+      line-height: 1;
+    }
+    .price-period {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+    .plan-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+    .plan-features {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+    .plan-features li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .plan-features li:last-child { border-bottom: none; }
+    .check {
+      color: var(--accent-amber);
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .btn-soon {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      text-align: center;
+      background: var(--border);
+      color: var(--text-muted);
+      border-radius: 9px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: not-allowed;
+      border: none;
+    }
+    .pricing-footnote {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+
+    /* ============================================================
+       FINAL CTA
+    ============================================================ */
+    .final-cta {
+      background: var(--accent-amber);
+      padding: 88px 0;
+      text-align: center;
+    }
+    .final-cta h2 {
+      font-size: clamp(40px, 7vw, 72px);
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #0D1117;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+    .final-cta .sub {
+      font-size: 18px;
+      color: rgba(13, 17, 23, 0.68);
+      margin-bottom: 40px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Inverted form for the amber background */
+    .final-cta .waitlist-form {
+      border-color: rgba(13, 17, 23, 0.4);
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 14px;
+    }
+    .final-cta .waitlist-form input[type="email"] {
+      background: rgba(13, 17, 23, 0.08);
+      color: #0D1117;
+    }
+    .final-cta .waitlist-form input[type="email"]::placeholder {
+      color: rgba(13, 17, 23, 0.45);
+    }
+    .final-cta .waitlist-form .submit-btn {
+      background: #0D1117;
+      color: var(--accent-amber);
+    }
+    .final-cta .waitlist-form .submit-btn:hover { background: #1F2937; }
+    .final-cta .form-trust { color: rgba(13, 17, 23, 0.55); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: #090d12;
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+    }
+    .footer-logo-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+    .footer-logo-text span { color: var(--accent-amber); }
+    .footer-copy { color: var(--text-muted); font-size: 13px; }
+    .footer-links {
+      display: flex;
+      gap: 22px;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      font-size: 13px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent-amber); }
+
+    /* ============================================================
+       SCROLL ANIMATION SETUP
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       RESPONSIVE — MOBILE
+    ============================================================ */
+    @media (max-width: 640px) {
+      section { padding: 64px 0; }
+
+      .hero { padding: 64px 0 52px; }
+      .hero h1 { letter-spacing: -0.5px; }
+
+      /* Stack the form vertically on mobile */
+      .waitlist-form {
+        flex-direction: column;
+        border: none;
+        border-radius: 0;
+        overflow: visible;
+        gap: 10px;
+      }
+      .waitlist-form input[type="email"] {
+        border-radius: 8px;
+        border: 2px solid var(--accent-amber);
+        padding: 15px 18px;
+      }
+      .waitlist-form .submit-btn {
+        border-radius: 8px;
+        padding: 15px;
+        font-size: 17px;
+      }
+      .final-cta .waitlist-form input[type="email"] {
+        border-color: rgba(13, 17, 23, 0.4);
+      }
+
+      .hero-stats { gap: 0; flex-direction: column; }
+      .hero-stat + .hero-stat::before { display: none; }
+      .hero-stat { padding: 12px 0; border-bottom: 1px solid var(--border); width: 100%; }
+      .hero-stat:last-child { border-bottom: none; }
+
+      .features-intro { flex-direction: column; align-items: flex-start; }
+
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+
+      .phone-deco { display: none; }
+
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================================================================
+       NAVBAR
+  ================================================================ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-inner">
+
+      <!-- Logo: Circular arrow SVG + BLDR wordmark -->
+      <a href="#home" class="logo" aria-label="BLDR360.ai home">
+        <svg class="logo-icon" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Circular arc ~320° -->
+          <path d="M 22 3.5 A 18.5 18.5 0 1 1 5.5 33" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <!-- Arrowhead -->
+          <polygon points="0.5,29 5.5,33 9.5,27" fill="#F59E0B"/>
+          <!-- 360 label in center -->
+          <text x="22" y="27" text-anchor="middle"
+                font-family="'Barlow Condensed','Arial Narrow',sans-serif"
+                font-size="12" font-weight="800" fill="white" letter-spacing="0">360</text>
+        </svg>
+        <span class="logo-wordmark">BLDR<span>.ai</span></span>
+      </a>
+
+      <a href="#waitlist" class="btn btn-amber nav-cta">Join Waitlist</a>
+    </div>
+  </nav>
+
+
+  <!-- ================================================================
+       HERO
+  ================================================================ -->
+  <section class="hero" id="home">
+    <div class="container">
+
+      <div class="hero-eyebrow">
+        <span></span> Coming Soon &mdash; Join the Waitlist
+      </div>
+
+      <h1>
+        YOUR JOB SITE.<br>
+        <span class="line-accent">ORGANIZED</span><br>
+        AUTOMATICALLY.
+      </h1>
+
+      <p class="hero-sub">
+        BLDR360.ai is the mobile-first platform built for residential contractors —
+        replacing scattered texts, spreadsheets, and paper chaos with one powerful app that runs from your phone.
+      </p>
+
+      <!-- Hero Waitlist Form -->
+      <div class="waitlist-wrap">
+        <form class="waitlist-form" id="heroForm" novalidate>
+          <input type="email" name="email" placeholder="Enter your work email" required autocomplete="email" aria-label="Email address" />
+          <button type="submit" class="submit-btn">Get Early Access</button>
+        </form>
+        <p class="form-trust">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M6.5 1L8.04 4.62L12 5.12L9.25 7.8L9.97 11.74L6.5 9.87L3.03 11.74L3.75 7.8L1 5.12L4.96 4.62L6.5 1Z" fill="#6B7280"/></svg>
+          No credit card &bull; No spam &bull; Just early access
+        </p>
+        <div class="form-message" id="heroMsg" role="alert"></div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="stat-number">700K+</div>
+          <div class="stat-label">Contractors in the U.S.</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-number">&lt;15%</div>
+          <div class="stat-label">Use dedicated software</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-number">5–10 hrs</div>
+          <div class="stat-label">Saved per week</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       PROBLEM SECTION
+  ================================================================ -->
+  <section class="problem">
+    <div class="container">
+
+      <p class="section-eyebrow">Sound Familiar?</p>
+      <h2 class="section-title">The Job Site Is Organized.<br>The <span class="amber">Business Isn't.</span></h2>
+      <p class="section-sub">You build great things for your clients. But running the business behind the jobs? That's a different story.</p>
+
+      <div class="problem-grid">
+
+        <div class="problem-card reveal">
+          <div class="problem-emoji">📸</div>
+          <h3>Photo Chaos</h3>
+          <p>Thousands of job photos buried in your camera roll, spread across dozens of jobs with no labels, no folders, and no way to find what a client needs when it matters most.</p>
+        </div>
+
+        <div class="problem-card reveal">
+          <div class="problem-emoji">💬</div>
+          <h3>Endless Text Threads</h3>
+          <p>Coordinating subs, chasing clients, and tracking deliveries — all buried in the same chaotic text thread. Critical messages get missed. Jobs fall behind. You work Sunday nights.</p>
+        </div>
+
+        <div class="problem-card reveal">
+          <div class="problem-emoji">📋</div>
+          <h3>Paper & Spreadsheet Hell</h3>
+          <p>Proposals in email drafts. Schedules on a whiteboard. Invoices in Word documents. Your whole operation is one lost sticky note away from a client complaint.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       FEATURES SECTION
+  ================================================================ -->
+  <section class="features" id="features">
+    <div class="container">
+
+      <div class="features-intro">
+        <div>
+          <p class="section-eyebrow">The Platform</p>
+          <h2 class="section-title">Everything You Need.<br><span class="amber">Nothing You Don't.</span></h2>
+        </div>
+        <p class="section-sub" style="max-width: 380px;">Built specifically for the trades — not adapted from a generic project management tool that was never meant for a job site.</p>
+      </div>
+
+      <div class="features-grid">
+
+        <div class="feature-card reveal">
+          <div class="feature-icon-wrap">🤖</div>
+          <h3>AI Photo Organization</h3>
+          <p>Snap and upload from your phone. BLDR360.ai automatically tags every photo by job address, work type, and date — foundation to finish, always organized and searchable.</p>
+          <span class="feature-tag">AI-Powered</span>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon-wrap">🏗️</div>
+          <h3>Job & Project Management</h3>
+          <p>Create a full job in 60 seconds. Track every project from Lead to Final Invoice with daily voice logs, document storage, and full status at a glance from the home screen.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon-wrap">👷</div>
+          <h3>Subcontractor Scheduling</h3>
+          <p>Assign subs, auto-send job details by text, and track confirmations — without a single back-and-forth call. Insurance expirations tracked and alerted automatically.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon-wrap">📱</div>
+          <h3>Client Portal</h3>
+          <p>Every client gets a private link showing real-time job photos, schedule, and status updates. No login needed. No more "what's the update?" calls interrupting your day.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon-wrap">📄</div>
+          <h3>Proposals & Invoicing</h3>
+          <p>Build line-item proposals, collect e-signatures, and send invoices directly from your phone. Stripe payments built in so you get paid faster with far less chasing.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon-wrap">📅</div>
+          <h3>Smart Scheduling</h3>
+          <p>One master calendar for every job, sub, delivery, and inspection. Built-in weather alerts, drag-and-drop rescheduling, and a weekly lookahead report delivered to your inbox.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       VIDEO SECTION
+  ================================================================ -->
+  <section class="video-section">
+    <div class="container center">
+
+      <p class="section-eyebrow">See It In Action</p>
+      <h2 class="section-title">Built For The <span class="amber">Field.</span></h2>
+      <p class="section-sub">
+        Watch how BLDR360.ai works right from your phone — on a real job site, in real time.
+        No desk required.
+      </p>
+
+      <div class="video-container reveal">
+        <div class="video-frame" role="img" aria-label="Demo video placeholder — coming soon">
+
+          <div class="video-bg-gradient"></div>
+          <div class="video-grid-overlay"></div>
+
+          <!-- Corner accent brackets -->
+          <div class="video-corner tl"></div>
+          <div class="video-corner tr"></div>
+          <div class="video-corner bl"></div>
+          <div class="video-corner br"></div>
+
+          <!-- Phone silhouette decoration (SVG) -->
+          <svg class="phone-deco" width="120" height="200" viewBox="0 0 120 200" fill="none" aria-hidden="true">
+            <rect x="5" y="5" width="110" height="190" rx="18" ry="18" stroke="white" stroke-width="6"/>
+            <rect x="45" y="12" width="30" height="6" rx="3" fill="white"/>
+            <circle cx="60" cy="183" r="8" stroke="white" stroke-width="4"/>
+          </svg>
+
+          <div class="video-content">
+            <div class="play-btn" aria-hidden="true">
+              <!-- Play triangle -->
+              <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+                <path d="M7 4L26 15L7 26V4Z" fill="#0D1117"/>
+              </svg>
+            </div>
+            <div class="video-title">App Demo Video</div>
+            <div class="video-subtitle">Dropping alongside launch &mdash; sign up to be notified first</div>
+          </div>
+
+        </div>
+        <p class="video-caption">
+          📱 Designed for iPhone &amp; Android &nbsp;·&nbsp; Also works great on desktop
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       CONTRACTOR QUOTES
+  ================================================================ -->
+  <section class="quotes" id="testimonials">
+    <div class="container">
+
+      <p class="section-eyebrow">From The Field</p>
+      <h2 class="section-title">Contractors Are <span class="amber">Fed Up.</span><br>We're Listening.</h2>
+      <p class="section-sub">These aren't edge cases. This is Monday morning for most contractors in America — and exactly why we're building BLDR360.ai.</p>
+
+      <div class="quotes-grid">
+
+        <div class="quote-card reveal">
+          <div class="quote-stars">★★★★★</div>
+          <div class="quote-mark">&ldquo;</div>
+          <p class="quote-body">
+            I had over 4,000 photos on my phone spread across eight different jobs. When a client
+            asked for before-and-after shots for a permit dispute, I spent three hours digging through
+            my camera roll. An app that organizes that automatically? I'd pay double what they're asking.
+          </p>
+          <div class="quote-author">
+            <div class="quote-avatar">MT</div>
+            <div>
+              <div class="quote-name">Marcus T.</div>
+              <div class="quote-role">General Contractor &mdash; Phoenix, AZ</div>
+            </div>
+          </div>
+          <div class="quote-label">Pain Point: Photo Organization</div>
+        </div>
+
+        <div class="quote-card reveal">
+          <div class="quote-stars">★★★★★</div>
+          <div class="quote-mark">&ldquo;</div>
+          <p class="quote-body">
+            Coordinating my subs used to eat my entire Sunday night — texts, calls, follow-up reminders.
+            I'd show up Monday and the electrician wasn't there because he missed my message buried in
+            a week-old thread. I need something that puts the job details in front of them automatically.
+          </p>
+          <div class="quote-author">
+            <div class="quote-avatar">JR</div>
+            <div>
+              <div class="quote-name">Jake R.</div>
+              <div class="quote-role">Remodeling Contractor &mdash; San Diego, CA</div>
+            </div>
+          </div>
+          <div class="quote-label">Pain Point: Subcontractor Coordination</div>
+        </div>
+
+        <div class="quote-card reveal">
+          <div class="quote-stars">★★★★★</div>
+          <div class="quote-mark">&ldquo;</div>
+          <p class="quote-body">
+            My clients call three times a day asking for updates. I'm on a roof or under a sink &mdash;
+            I can't stop and walk them through the whole job every time. If they could just open a link on
+            their phone and see the progress photos and where we're at, I'd get my whole day back.
+          </p>
+          <div class="quote-author">
+            <div class="quote-avatar">TM</div>
+            <div>
+              <div class="quote-name">Tony M.</div>
+              <div class="quote-role">General Contractor &mdash; Austin, TX</div>
+            </div>
+          </div>
+          <div class="quote-label">Pain Point: Client Communication</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       PRICING
+  ================================================================ -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+
+      <p class="section-eyebrow">Simple Pricing</p>
+      <h2 class="section-title">Plans Built For <span class="amber">Builders.</span></h2>
+      <p class="section-sub" style="margin-bottom: 44px;">No bloated enterprise tiers. No hidden fees. Priced so every contractor can afford to run a professional operation.</p>
+
+      <div class="pricing-banner">
+        🔒 &nbsp;Join the waitlist now to lock in <strong>Founding Member pricing</strong> — limited spots available at launch.
+      </div>
+
+      <div class="pricing-grid">
+
+        <!-- SOLO -->
+        <div class="price-card reveal">
+          <div class="plan-name">Solo</div>
+          <div class="plan-price">
+            <span class="price-dollar">$29</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <p class="plan-desc">For solo operators and part-time remodelers.</p>
+          <ul class="plan-features">
+            <li><span class="check">✓</span>1 user &mdash; up to 5 active jobs</li>
+            <li><span class="check">✓</span>10 GB photo storage</li>
+            <li><span class="check">✓</span>AI photo auto-organization</li>
+            <li><span class="check">✓</span>Job &amp; project management</li>
+            <li><span class="check">✓</span>Proposals &amp; invoicing</li>
+            <li><span class="check">✓</span>Basic scheduling</li>
+          </ul>
+          <button class="btn-soon" disabled>Coming Soon</button>
+        </div>
+
+        <!-- PRO (featured) -->
+        <div class="price-card featured reveal">
+          <div class="badge-popular">⭐ Most Popular</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price">
+            <span class="price-dollar">$69</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <p class="plan-desc">For full-time GCs running multiple active jobs.</p>
+          <ul class="plan-features">
+            <li><span class="check">✓</span>1 user &mdash; unlimited active jobs</li>
+            <li><span class="check">✓</span>50 GB photo storage</li>
+            <li><span class="check">✓</span>Everything in Solo</li>
+            <li><span class="check">✓</span>Subcontractor scheduling + auto-texts</li>
+            <li><span class="check">✓</span>Client portal (no login needed)</li>
+            <li><span class="check">✓</span>Inspection tracker</li>
+            <li><span class="check">✓</span>Reporting &amp; analytics</li>
+          </ul>
+          <button class="btn-soon" disabled>Coming Soon</button>
+        </div>
+
+        <!-- TEAM -->
+        <div class="price-card reveal">
+          <div class="plan-name">Team</div>
+          <div class="plan-price">
+            <span class="price-dollar">$129</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <p class="plan-desc">For contractors with employees and active crew teams.</p>
+          <ul class="plan-features">
+            <li><span class="check">✓</span>Up to 5 users &mdash; unlimited jobs</li>
+            <li><span class="check">✓</span>200 GB photo storage</li>
+            <li><span class="check">✓</span>Everything in Pro</li>
+            <li><span class="check">✓</span>Multi-user roles (field &amp; office)</li>
+            <li><span class="check">✓</span>Foreman view</li>
+            <li><span class="check">✓</span>Team calendar &amp; admin controls</li>
+          </ul>
+          <button class="btn-soon" disabled>Coming Soon</button>
+        </div>
+
+      </div>
+
+      <p class="pricing-footnote">All plans include a 14-day free trial &mdash; no credit card required at signup.</p>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       FINAL CTA
+  ================================================================ -->
+  <section class="final-cta" id="waitlist">
+    <div class="container">
+      <h2>Be First In Line.</h2>
+      <p class="sub">
+        Sign up for early access and we'll notify you the moment BLDR360.ai launches.
+        Waitlist members get founding member pricing and a direct line to shape the product.
+      </p>
+
+      <form class="waitlist-form" id="footerForm" novalidate>
+        <input type="email" name="email" placeholder="Enter your email address" required autocomplete="email" aria-label="Email address" />
+        <button type="submit" class="submit-btn">Notify Me at Launch</button>
+      </form>
+      <p class="form-trust">No credit card &bull; No spam &bull; Unsubscribe anytime</p>
+      <div class="form-message" id="footerMsg" role="alert"></div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       FOOTER
+  ================================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+
+        <a href="#home" class="footer-logo">
+          <svg width="28" height="28" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <path d="M 22 3.5 A 18.5 18.5 0 1 1 5.5 33" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+            <polygon points="0.5,29 5.5,33 9.5,27" fill="#F59E0B"/>
+            <text x="22" y="27" text-anchor="middle" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-size="12" font-weight="800" fill="white">360</text>
+          </svg>
+          <span class="footer-logo-text">BLDR<span>.ai</span></span>
+        </a>
+
+        <p class="footer-copy">&copy; 2026 BLDR360.ai &mdash; San Diego, CA. All rights reserved.</p>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="mailto:hello@bldr360.ai">Contact</a>
+        </nav>
+
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ================================================================
+       JAVASCRIPT
+  ================================================================ -->
+  <script>
+    // ── Waitlist form handler ──────────────────────────────────────────────────
+    async function handleWaitlist(formEl, msgEl) {
+      const emailInput = formEl.querySelector('input[type="email"]');
+      const submitBtn  = formEl.querySelector('.submit-btn');
+      const email      = emailInput.value.trim();
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showMessage(msgEl, 'error', 'Please enter a valid email address.');
+        return;
+      }
+
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Submitting…';
+      submitBtn.disabled = true;
+
+      try {
+        const res  = await fetch('/waitlist', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ email })
+        });
+        const data = await res.json();
+
+        showMessage(msgEl, data.success ? 'success' : 'error', data.message);
+
+        if (data.success) {
+          formEl.reset();
+          submitBtn.textContent = '✓ You\'re on the list!';
+        } else {
+          submitBtn.textContent = originalText;
+          submitBtn.disabled    = false;
+        }
+      } catch (err) {
+        showMessage(msgEl, 'error', 'Connection error — please try again.');
+        submitBtn.textContent = originalText;
+        submitBtn.disabled    = false;
+      }
+    }
+
+    function showMessage(el, type, text) {
+      el.textContent  = text;
+      el.className    = 'form-message ' + type;
+    }
+
+    // Attach handlers to both forms
+    document.getElementById('heroForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      handleWaitlist(this, document.getElementById('heroMsg'));
+    });
+    document.getElementById('footerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      handleWaitlist(this, document.getElementById('footerMsg'));
+    });
+
+    // ── Smooth scroll for anchor links ────────────────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ── Scroll-reveal animation ────────────────────────────────────────────────
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      revealObserver.observe(el);
+    });
+  </script>
+
+</body>
+</html>
